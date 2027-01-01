@@ -240,6 +240,23 @@ For a local build: `eas build --local --platform ios --profile production --outp
 
 The step fails the build when release-lint exits with 1, that is when a finding is at or above `--fail-on` (error by default).
 
+**Codemagic**, as a script after the build step in `codemagic.yaml` (adjust the path to where your build puts the
+release file):
+
+```yaml
+workflows:
+  release:
+    scripts:
+      - name: Build the release AAB
+        script: |-
+          # your existing build command
+      - name: Lint the release build
+        script: npx app-release-lint@0 build/app/outputs/bundle/release/app-release.aab
+```
+
+The script fails the workflow when release-lint exits with 1, that is when a finding is at or above `--fail-on`
+(error by default).
+
 ### Config file
 
 `release-lint.config.json` in the working directory:
